@@ -3,6 +3,7 @@
 SpringBoot-приложение, которое по endpoint'у:
 
 GET /recommendation/<user_id>
+
 должно возвращать рекомендуемые продукты:
 
 "recommendations": [{"name": <имя продукта>, "id": <id продукта>, "text": "текстовое описание продукта"},...]
