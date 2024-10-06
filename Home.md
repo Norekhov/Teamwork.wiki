@@ -21,7 +21,7 @@ SpringBoot-приложение, которое по endpoint'у:
 
 3. [Диаграмма_классов](https://github.com/Norekhov/Teamwork/wiki/Диаграмма-классов).
 
-4. [Диаграмма_поведения](https://github.com/Norekhov/Teamwork/wiki/Диаграмма-поведения-(Activity-Diagram)) (Activity Diagram).
+4. [Диаграмма_поведения](https://github.com/Norekhov/Teamwork/wiki/Диаграмма-поведения-(Activity-Diagram)).
 
 5. [REST_API_в_формате_Swagger](https://github.com/Norekhov/Teamwork/wiki/REST-API-в-формате-Swagger).
 
