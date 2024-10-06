@@ -2,7 +2,7 @@
 
 Краткое содержание проекта.
 
-1. Требования в формате user story + Non-Functional Requirements или Functional / Non-Functional Requirements.
+1. [Диаграмма требований](https://github.com/Norekhov/Teamwork/wiki/Диаграмма-требований).
 2. Таблица трейсинга требований. Таблица, в которой конкретное требование привязано к issue на Github.
 3. [Диаграмма классов](https://github.com/Norekhov/Teamwork/wiki/Диаграмма-классов).
 4. [Диаграмма поведения](https://github.com/Norekhov/Teamwork/wiki/Диаграмма-поведения-(Activity-Diagram)) (Activity Diagram).
