@@ -3,7 +3,6 @@ stateDiagram-v2
    ---
 title: Диаграмма поведения
 ---
-stateDiagram-v2
     direction TB
 
     state Client {
