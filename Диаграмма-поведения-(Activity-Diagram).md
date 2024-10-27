@@ -1,4 +1,5 @@
-    stateDiagram-v2
+   ```mermaid 
+stateDiagram-v2
     direction TB
 
     state Client {
@@ -33,3 +34,4 @@
 
     returnToken --> respondOk
     reject --> respondUnauthorized
+```
