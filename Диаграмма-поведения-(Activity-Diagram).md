@@ -1,64 +1,35 @@
+    stateDiagram-v2
     direction TB
 
     state Client {
         direction TB
 
-        [*] --> getRecommendations
-        getRecommendations --> checkRecommendations
-        addRecommendation --> checkUniqueness
-        deleteRecommendation --> checkExistence
-        getAllRecommendations --> checkAllRecommendations
-        returnRecommendations --> [*]
-        returnEmptyList --> [*]
-        returnError --> [*]
+        [*] --> doLogin
+        doLogin --> login
+        storeToken --> [*]
+        showError --> [*]
     }
 
     state API {
         direction TB
-        checkRecommendations --> HandleRecommendations
-        checkUniqueness --> HandleUniqueness
-        checkExistence --> HandleExistence
-        checkAllRecommendations --> HandleAllRecommendations
+        login --> HandleAuth
         respondOk
-        respondNotFound
-        respondError
+        respondUnauthorized
     }
 
-    state Database {
+    state Cognito {
         direction TB
 
-        state hasRecommendations <<choice>>
-        state isUnique <<choice>>
-        state exists <<choice>>
-        state hasAllRecommendations <<choice>>
-
-        HandleRecommendations --> hasRecommendations
-        hasRecommendations --> returnRecommendations: yes
-        hasRecommendations --> returnEmptyList : no
-
-        HandleUniqueness --> isUnique
-        isUnique --> saveRecommendation: yes
-        isUnique --> returnError : no
-
-        HandleExistence --> exists
-        exists --> deleteRecommendation: yes
-        exists --> returnError : no
-
-        HandleAllRecommendations --> hasAllRecommendations
-        hasAllRecommendations --> returnAllRecommendations: yes
-        hasAllRecommendations --> returnEmptyList : no
-
-        saveRecommendation
-        deleteRecommendation
-        returnAllRecommendations
+        state is_logged_in <<choice>>
+        HandleAuth --> is_logged_in
+        is_logged_in --> returnToken: yes
+        is_logged_in --> reject : no
+        returnToken
+        reject
     }
 
-    respondOk --> returnRecommendations
-    respondOk --> returnAllRecommendations
-    respondNotFound --> returnEmptyList
-    respondError --> returnError
+    respondOk --> storeToken
+    respondUnauthorized --> showError
 
-    saveRecommendation --> respondOk
-    deleteRecommendation --> respondOk
-    returnAllRecommendations --> respondOk
-    returnError --> respondError
+    returnToken --> respondOk
+    reject --> respondUnauthorized
