@@ -1,4 +1,5 @@
-  ---
+```mermaid 
+ ---
 title: Диаграмма поведения
 ---
 stateDiagram-v2
